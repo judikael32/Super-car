@@ -1,0 +1,124 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,body {
+    align-items: center;
+    background: linear-gradient(to top, rgb(3, 0, 0), rgb(5, 0, 50));
+    background-repeat: no-repeat;
+    width: auto;
+    height: 100%;
+    background-size: cover;
+    margin: 0;
+    overflow-y: scroll;
+}
+
+.message {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 50px auto;
+  gap: 2rem;
+  flex-wrap: wrap;
+  max-width: 1300px;
+  padding: 0 10px;
+}
+.message_prive,
+.message_public {
+  width: 600px;
+  max-height: 500px;
+  border: 2px solid #000;
+  border-radius: 25px;
+  background-color: aliceblue;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.message_prive::-webkit-scrollbar,
+.message_public::-webkit-scrollbar {
+  width: 8px;
+}
+
+.message_prive::-webkit-scrollbar-thumb,
+.message_public::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+.message_prive h2,
+.message_public h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.6rem;
+  color: #222;
+}
+.message_prive div,
+.message_public div {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #f0f8ff;
+  margin-bottom: 10px;
+}
+
+.message_prive button,
+.message_public button {
+  margin-top: 5px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #4a90e2;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.message_prive button:hover,
+.message_public button:hover {
+  background-color: #357ab7;
+}
+
+/* ===== Formulaires ===== */
+form textarea,
+form select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  font-size: 1rem;
+}
+
+form button[type="submit"] {
+  width: 100%;
+  background-color: #28a745;
+  color: #fff;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button[type="submit"]:hover {
+  background-color: #218838;
+}
+
+.message_public div {
+  background-color: #e0f7fa;
+}
+@media (max-width: 1280px) {
+  .message {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .message_prive,
+  .message_public {
+    width: 90%;
+  }
+}

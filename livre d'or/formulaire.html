@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulaire d'inscription d'or</title>
+  </head>
+  <body>
+    <h1>Bienvenu</h1>
+    <form action="entrer.php" method="post" onsubmit="return verifier()">
+      <label>Entrez votre nom :</label>
+      <input type="text" name="nom" required /><br />
+
+      <label>Entrez votre prénom :</label>
+      <input type="text" name="prenom" required /><br />
+
+      <label>Entrez votre mail :</label>
+      <input type="email" name="mail" required /><br />
+
+      <label>Entrez votre date de naissance :</label>
+      <input type="date" name="date_naissance" required /><br />
+
+      <label>Entrez votre mot de passe :</label>
+      <input type="password" name="mdp" id="mdp" required /><br />
+
+      <label>Confirmez votre mot de passe :</label>
+      <input type="password" name="cmdp" id="cmdp" required /><br />
+      <p id="erreur"></p>
+      <input type="submit" value="S'inscrire" />
+    </form>
+  </body>
+  <script>
+    function verifier() {
+      let mdp = document.getElementById("mdp").value;
+      let cmdp = document.getElementById("cmdp").value;
+      if (mdp !== cmdp) {
+        document.getElementById("erreur").textContent =
+          "Le mot de passe de correspond pas ";
+        return false;
+      } else {
+        return true;
+      }
+    }
+  </script>
+</html>
